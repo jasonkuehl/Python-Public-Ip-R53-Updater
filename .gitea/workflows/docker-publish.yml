@@ -10,6 +10,10 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  # Weekly rebuild (Mon 05:47) so the image picks up base-image and dependency security fixes;
+  # it is only pushed if the scan passes.
+  schedule:
+    - cron: '47 5 * * 1'
 
 env:
   REGISTRY: git.yolo.fail

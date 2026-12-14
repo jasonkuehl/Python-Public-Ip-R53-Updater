@@ -5,7 +5,9 @@ FROM python:3.13-alpine
 RUN adduser -D -u 10001 app
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# pip is only needed to install: removing it drops its vendored libraries (msgpack, urllib3,
+# setuptools copies) that image scanners flag and nothing at run time uses.
+RUN pip install --no-cache-dir -r requirements.txt && pip uninstall -y pip
 COPY Ip-Updater.py .
 USER app
 ENV INTERVAL=900 PYTHONUNBUFFERED=1
