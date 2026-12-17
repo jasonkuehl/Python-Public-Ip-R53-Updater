@@ -2,7 +2,8 @@
 # this network's public IP. vars.py and the AWS credentials are mounted at run time,
 # never baked in; see docker-compose.yml.
 FROM python:3.13-alpine
-RUN adduser -D -u 10001 app
+# OS security fixes at build time (the weekly scheduled build picks up new ones)
+RUN apk upgrade --no-cache && adduser -D -u 10001 app
 WORKDIR /app
 COPY requirements.txt .
 # pip is only needed to install: removing it drops its vendored libraries (msgpack, urllib3,
