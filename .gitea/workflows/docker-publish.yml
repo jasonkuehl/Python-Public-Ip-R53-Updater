@@ -71,6 +71,8 @@ jobs:
       - name: Build image for scanning
         uses: https://git.yolo.fail/actions/docker-build-push-action@v7
         with:
+          # scheduled/manual rebuilds exist to pick up OS fixes: don't reuse cached layers
+          no-cache: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
           context: .
           platforms: linux/amd64
           push: false
@@ -86,6 +88,8 @@ jobs:
       - name: Build and push
         uses: https://git.yolo.fail/actions/docker-build-push-action@v7
         with:
+          # scheduled/manual rebuilds exist to pick up OS fixes: don't reuse cached layers
+          no-cache: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
           context: .
           platforms: linux/amd64,linux/arm64
           push: ${{ github.event_name != 'pull_request' }}
