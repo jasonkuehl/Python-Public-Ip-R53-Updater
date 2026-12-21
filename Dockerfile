@@ -1,7 +1,7 @@
 # Runs Ip-Updater.py every INTERVAL seconds (default 900), so the Route 53 record follows
 # this network's public IP. vars.py and the AWS credentials are mounted at run time,
 # never baked in; see docker-compose.yml.
-FROM python:3.13-alpine
+FROM python:3.15-alpine
 # OS security fixes at build time (the weekly scheduled build picks up new ones)
 RUN apk upgrade --no-cache && adduser -D -u 10001 app
 WORKDIR /app
